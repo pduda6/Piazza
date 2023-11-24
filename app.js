@@ -1,0 +1,33 @@
+// 1. Import the libraries
+
+const express = require('express')  
+const app = express()                                   // create express app
+const mongoose = require('mongoose')                    // create the database
+require('dotenv/config')
+const bodyParser = require('body-parser')
+
+
+const topicRoute = require('./routes/topics')           // topics file path
+const postRoute = require('./routes/posts')             // posts file path
+const userRoute = require('./routes/users')            
+
+
+// 2. Create the middleware
+app.use(bodyParser.json())
+app.use('/topics', topicRoute)                          // go directely to the topicRoute
+app.use('/posts', postRoute)
+app.use('/users', userRoute)
+
+// 3. Create a route
+app.get('/', (req, res)=>{
+    res.send('Piazza!')
+})
+
+// connect to the databasee
+mongoose.connect(process.env.DB_CONNECTOR).then(() => { 
+    console.log('Your mongoDB connector is on...')})
+
+// 4. Create the server
+app.listen(3000, ()=>{
+    console.log('Server is up and running!')
+})

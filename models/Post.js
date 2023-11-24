@@ -1,0 +1,39 @@
+const mongoose = require('mongoose')
+
+const PostSchema = mongoose.Schema({
+    post_title:{
+        type:String,
+        required:true
+    },
+    post_topic:{
+        type:String,
+        required:true
+    },
+    post_timestamp:{
+        type:Date
+    },
+    post_text:{
+        type:String,
+        required:true
+    },
+    post_expiration:{
+        type:Date
+    },
+    post_status:{
+        type:Boolean
+    },
+    post_owner:{
+        type:String
+    },
+    post_likes:{
+        type:String
+    },
+    post_dislikes:{
+        type:String
+    },
+    post_comments:{
+        type:String
+    }
+})
+
+module.exports = mongoose.model('posts', PostSchema)
