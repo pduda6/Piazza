@@ -10,7 +10,8 @@ const PostSchema = mongoose.Schema({
         required:true
     },
     post_timestamp:{
-        type:Date
+        type:Date,
+        default:Date.now
     },
     post_text:{
         type:String,

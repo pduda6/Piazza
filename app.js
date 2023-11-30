@@ -9,7 +9,8 @@ const bodyParser = require('body-parser')
 
 const topicRoute = require('./routes/topics')           // topics file path
 const postRoute = require('./routes/posts')             // posts file path
-const userRoute = require('./routes/users')            
+const userRoute = require('./routes/users')
+const authRoute = require('./routes/auth')         
 
 
 // 2. Create the middleware
@@ -17,6 +18,8 @@ app.use(bodyParser.json())
 app.use('/topics', topicRoute)                          // go directely to the topicRoute
 app.use('/posts', postRoute)
 app.use('/users', userRoute)
+app.use('/user', authRoute)
+
 
 // 3. Create a route
 app.get('/', (req, res)=>{
@@ -25,7 +28,7 @@ app.get('/', (req, res)=>{
 
 // connect to the databasee
 mongoose.connect(process.env.DB_CONNECTOR).then(() => { 
-    console.log('Your mongoDB connector is on...')})
+    console.log('mongoDB is connected...')})
 
 // 4. Create the server
 app.listen(3000, ()=>{

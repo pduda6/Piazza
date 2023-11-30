@@ -3,15 +3,17 @@ const express = require('express')
 const router = express.Router()             // Route
 
 const Post = require('../models/Post')      // Create the path/route
+//const { verify } = require('jsonwebtoken')
+const verifyToken = require('../verifyToken')
 
 // GET (Get all the data)
-router.get('/', async (req,res)=>{
+router.get('/', verifyToken, async (req,res)=>{
     
     try{
         const getPosts = await Post.find()//.limit(5)
         res.send(getPosts)
     }catch(err){
-        res.send({message:err})
+        res.status(400).send({message:err})
     }
 })
 router.get('/posts', (req, res)=>{
@@ -20,7 +22,7 @@ router.get('/posts', (req, res)=>{
 
 
 // GET (Get the data by ID)
-router.get('/:postId', async(req,res)=>{
+router.get('/:postId', verifyToken, async(req,res)=>{
 
     try{
         const getPostsById = await Post.findById(req.params.postId)
@@ -32,7 +34,7 @@ router.get('/:postId', async(req,res)=>{
 })
 
 // POST (Create the data)
-router.post('/', async(req,res)=>{
+router.post('/', verifyToken, async(req,res)=>{
     //console.log(req.body)
 
     const postData = new Post({
@@ -59,7 +61,7 @@ router.post('/', async(req,res)=>{
 })
 
 // PATCH (Update the data)
-router.patch('/:postId', async(req, res)=>{
+router.patch('/:postId', verifyToken, async(req, res)=>{
 
     const postData = new Post({
         // extract the data
@@ -99,7 +101,7 @@ router.patch('/:postId', async(req, res)=>{
 
 
 //  DELETE (Delete the data) !!! AVOID DELETING THE DATA!!!
-router.delete('/:postId', async(req,res)=>{
+router.delete('/:postId', verifyToken, async(req,res)=>{
     try{
         const deletePostById = await Post.deleteOne({_id:req.params.postId})            // delete the post that match the post id
         res.send(deletePostById)
