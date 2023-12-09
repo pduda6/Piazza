@@ -12,3 +12,7 @@ router.get('/politics', (req, res)=>{
 })
 
 module.exports = router            // Export the router
+
+
+
+// Dodać wyświetlanie postów ze względu na topic
