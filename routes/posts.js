@@ -16,9 +16,6 @@ router.get('/', verifyToken, async (req,res)=>{
         res.status(400).send({message:err})
     }
 })
-router.get('/posts', (req, res)=>{
-    res.send('You are in posts (router)')
-})
 
 
 // GET (Get the data by ID)
@@ -32,6 +29,7 @@ router.get('/:postId', verifyToken, async(req,res)=>{
     }
 
 })
+
 
 // POST (Create the data)
 router.post('/', verifyToken, async(req,res)=>{

@@ -11,7 +11,8 @@ const topicRoute = require('./routes/topics')           // topics file path
 const postRoute = require('./routes/posts')             // posts file path
 const userRoute = require('./routes/users')
 const authRoute = require('./routes/auth')
-const commentRoute = require('./routes/comments')         
+const commentRoute = require('./routes/comments')     
+const likeRoute = require('./routes/likes')    
 
 
 // 2. Create the middleware
@@ -20,8 +21,8 @@ app.use('/topics', topicRoute)                          // go directely to the t
 app.use('/posts', postRoute)
 app.use('/users', userRoute)
 app.use('/user', authRoute)
-app.use('/posts', commentRoute)                         // SUBSTITUTE WITH /comments
-
+app.use('/posts', commentRoute)                         // SUBSTITUTE WITH /comments IF NECESSARY
+app.use('/posts', likeRoute)
 
 // 3. Create a route
 app.get('/', (req, res)=>{

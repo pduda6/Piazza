@@ -1,4 +1,5 @@
 const mongoose = require('mongoose')
+const Like = require('likes')
 
 const PostSchema = mongoose.Schema({
     post_title:{
