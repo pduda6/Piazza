@@ -38,7 +38,7 @@ router.post('/:postId/likes/give', verifyToken, async(req,res)=>{
         res.send(likeToSave)
 
         post.post_likes +=1
-        await post.save
+        await post.save()
 
         const updatePostById = await Post.updateOne(
             {_id:req.params.postId},
