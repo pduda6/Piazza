@@ -7,13 +7,38 @@ const verifyToken = require('../verifyToken')
 
 
 router.post('/:postId/likes/give', verifyToken, async(req,res)=>{
-    const likeData = new Like({
-        username:req.body.username.required,
-        date:req.body.date
-    })
+
     try{
+
+        const post = await Post.findById(req.params.postId)
+
+        if(post && post.username == req.body.username){
+            return res.status(400).send({messager:err})
+        }
+
+        const likeData = new Like({
+            username:req.body.username.required,
+            date:req.body.date
+    })
+
+        const existing_like = await Like.findOne({
+            postId:req.params.postId,
+            username:req.body.username
+        })
+
+        if (existing_like){
+            return res.status(400).send("You've already liked the post")
+        }
+
+        if(post.post_expiration < new Date()){
+            return res.status(400).send('This post is expired')
+        }
+    
         const likeToSave = await likeData.save()            //save({_id:req.params.postId})
         res.send(likeToSave)
+
+        post.post_likes +=1
+        await post.save
 
         const updatePostById = await Post.updateOne(
             {_id:req.params.postId},
@@ -24,7 +49,7 @@ router.post('/:postId/likes/give', verifyToken, async(req,res)=>{
         res.send(updatePostById)
 
     }catch(err){
-        res.send({messager:err})
+        res.status(400)//.send({messager:err})
     }
 })
 

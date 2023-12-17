@@ -1,5 +1,5 @@
 const mongoose = require('mongoose')
-const Like = require('likes')
+//const Like = require('likes')
 
 const PostSchema = mongoose.Schema({
     post_title:{
@@ -28,10 +28,12 @@ const PostSchema = mongoose.Schema({
         type:String
     },
     post_likes:{
-        type:String
+        type:Number,
+        default: 0
     },
     post_dislikes:{
-        type:String
+        type:Number,
+        default: 0
     },
     post_comments:{
         type:String

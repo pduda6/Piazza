@@ -30,6 +30,11 @@ router.post('/:postId/comments/create', verifyToken, async(req,res)=>{
         date:req.body.date
        
     })
+
+    if(post.post_expiration < new Date()){
+        return res.status(400).send('This post is expired')
+    }
+    
 // Try to add the comment
     try{
         const commentToSave = await commentData.save({_id:req.params.postId})
@@ -49,6 +54,7 @@ router.patch('/:postId/comments', verifyToken, async(req, res)=>{
         date:req.body.date
     })
     try{
+
         const editCommentById = await Comment.updateOne(
             {_id:req.params.postId, 
             username:req.params.username},
