@@ -5,8 +5,5 @@ router.get('/', (req,res)=>{
     res.send('Users')
 })
 
-router.get('/piotr', (req,res)=>{
-    res.send('Piotr homepage')
-})
 
 module.exports = router

@@ -22,10 +22,12 @@ const PostSchema = mongoose.Schema({
         type:Date
     },
     post_status:{
-        type:Boolean
+        type:String,
+        enum: ['active', 'expired']
     },
     post_owner:{
-        type:String
+        type:String,
+        required:true
     },
     post_likes:{
         type:Number,

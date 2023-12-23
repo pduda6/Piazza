@@ -7,6 +7,8 @@ const {registerValidation, loginValidation} = require('../validations/validation
 const bcryptjs = require('bcryptjs')
 const jsonwebtoken = require('jsonwebtoken')
 
+
+// Registering new user
 router.post('/register', async(req,res)=>{
 
     // Validation and checking the user input
@@ -41,6 +43,8 @@ router.post('/register', async(req,res)=>{
     }
 })
 
+
+// User login
 router.post('/login', async(req,res)=>{
     const {error} = loginValidation(req.body)
 

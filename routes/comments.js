@@ -23,6 +23,10 @@ router.get('/comments', (req,res)=>{
 
 // Create the comment
 router.post('/:postId/comments/create', verifyToken, async(req,res)=>{
+
+    if(Post.post_expiration < new Date()){
+        return res.status(400).send('This post is expired')
+    }
     const commentData = new Comment({
         username:req.body.username,
         post_title:req.body.post_title,
@@ -31,9 +35,7 @@ router.post('/:postId/comments/create', verifyToken, async(req,res)=>{
        
     })
 
-    if(post.post_expiration < new Date()){
-        return res.status(400).send('This post is expired')
-    }
+    
     
 // Try to add the comment
     try{
